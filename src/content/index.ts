@@ -325,6 +325,9 @@ const filterBrands = async (settings: StorageSettings) => {
           div.style.display = "block";
           unHideItem(div);
           setBackgroundColor(div, debugRed);
+        } else if (settings.filterMode === "color") {
+          unHideItem(div);
+          setBackgroundColor(div, debugRed);
         } else {
           hideItem(div);
           setBackgroundColor(div, "white");
