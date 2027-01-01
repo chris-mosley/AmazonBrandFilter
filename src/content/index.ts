@@ -56,8 +56,9 @@ const descriptionSearch = async (settings: StorageSettings, div: HTMLDivElement)
               addDebugLabel(div, searchTerm);
             } else {
               removeDebugLabel(div);
+              unHideItem(div);
               if (settings.filterMode === "hide") {
-                hideItem(div);
+                removeBackgoundColor(div);
               } else {
                 setBackgroundColor(div, debugGreen);
               }
@@ -285,7 +286,8 @@ const filterBrands = async (settings: StorageSettings) => {
   const divs = getItemDivs();
   for (const div of divs) {
     // check for the dedicated brand page first
-    const itemHeader = div.getElementsByClassName("s-line-clamp-1") as HTMLCollectionOf<HTMLDivElement>;
+    // the one line summary below the title has the same class, but it is not a brand
+    const itemHeader = div.querySelectorAll<HTMLDivElement>(".s-line-clamp-1:not(.title-differentiators)");
     if (itemHeader.length !== 0) {
       const searchTerm = itemHeader[0]?.innerText.toUpperCase();
       if (searchTerm && settings.brandsMap[searchTerm]) {
@@ -294,7 +296,7 @@ const filterBrands = async (settings: StorageSettings) => {
             if (settings.useDebugMode) {
               setBackgroundColor(div, debugYellow);
             } else if (syncSettings.filterMode === "color") {
-              setBackgroundColor(div, debugGreen);
+              setBackgroundColor(div, debugRed);
             } else {
               hideItem(div);
             }
@@ -302,6 +304,8 @@ const filterBrands = async (settings: StorageSettings) => {
           } else {
             unHideItem(div);
             if (settings.useDebugMode) {
+              setBackgroundColor(div, debugGreen);
+            } else if (syncSettings.filterMode === "color") {
               setBackgroundColor(div, debugGreen);
             } else {
               setBackgroundColor(div, "white");
@@ -322,6 +326,9 @@ const filterBrands = async (settings: StorageSettings) => {
       } else {
         if (settings.useDebugMode) {
           div.style.display = "block";
+          unHideItem(div);
+          setBackgroundColor(div, debugRed);
+        } else if (settings.filterMode === "color") {
           unHideItem(div);
           setBackgroundColor(div, debugRed);
         } else {
