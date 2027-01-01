@@ -56,8 +56,9 @@ const descriptionSearch = async (settings: StorageSettings, div: HTMLDivElement)
               addDebugLabel(div, searchTerm);
             } else {
               removeDebugLabel(div);
+              unHideItem(div);
               if (settings.filterMode === "hide") {
-                hideItem(div);
+                removeBackgoundColor(div);
               } else {
                 setBackgroundColor(div, debugGreen);
               }
@@ -295,7 +296,7 @@ const filterBrands = async (settings: StorageSettings) => {
             if (settings.useDebugMode) {
               setBackgroundColor(div, debugYellow);
             } else if (syncSettings.filterMode === "color") {
-              setBackgroundColor(div, debugGreen);
+              setBackgroundColor(div, debugRed);
             } else {
               hideItem(div);
             }
@@ -303,6 +304,8 @@ const filterBrands = async (settings: StorageSettings) => {
           } else {
             unHideItem(div);
             if (settings.useDebugMode) {
+              setBackgroundColor(div, debugGreen);
+            } else if (syncSettings.filterMode === "color") {
               setBackgroundColor(div, debugGreen);
             } else {
               setBackgroundColor(div, "white");
