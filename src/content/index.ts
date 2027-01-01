@@ -285,7 +285,8 @@ const filterBrands = async (settings: StorageSettings) => {
   const divs = getItemDivs();
   for (const div of divs) {
     // check for the dedicated brand page first
-    const itemHeader = div.getElementsByClassName("s-line-clamp-1") as HTMLCollectionOf<HTMLDivElement>;
+    // the one line summary below the title has the same class, but it is not a brand
+    const itemHeader = div.querySelectorAll<HTMLDivElement>(".s-line-clamp-1:not(.title-differentiators)");
     if (itemHeader.length !== 0) {
       const searchTerm = itemHeader[0]?.innerText.toUpperCase();
       if (searchTerm && settings.brandsMap[searchTerm]) {
